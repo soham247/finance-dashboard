@@ -123,9 +123,13 @@
     @apply border-border outline-ring/50;
     }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-accent text-foreground;
     }
   html {
     @apply font-sans;
     }
+}
+
+@utility container {
+  @apply mx-auto px-4 md:px-8 mb-12;
 }

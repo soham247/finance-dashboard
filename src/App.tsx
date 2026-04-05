@@ -1,20 +1,35 @@
-import { Button } from "@/components/ui/button"
+import { Suspense, lazy } from "react"
+import Navbar from "./components/Navbar"
+import Overview from "./components/Overview"
+
+const Insights = lazy(() => import("./components/Insights"))
+const BalanceTrends = lazy(() => import("./components/trends/BalanceTrends"))
+const SpendingTrends = lazy(() => import("./components/trends/SpendingTrends"))
+const Transactions = lazy(() => import("./components/transactions/Transactions"))
 
 export function App() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <>
+      <Navbar />
+      <Overview />
+
+      <section className="md:flex md:items-start container gap-8">
+        <Suspense fallback={<div className="text-center mt-8">Loading balance trends...</div>}>
+          <BalanceTrends />
+        </Suspense>
+        <Suspense fallback={<div className="text-center mt-8">Loading spending trends...</div>}>
+          <SpendingTrends />
+        </Suspense>
+      </section>
+
+      <Suspense fallback={<div className="text-center mt-8">Loading insights...</div>}>
+        <Insights />
+      </Suspense>
+
+      <Suspense fallback={<div className="text-center mt-8">Loading transactions...</div>}>
+        <Transactions />
+      </Suspense>
+    </>
   )
 }
 
